@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Coast GP — Kart Racing</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #4aa8e0; font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif; color: #f8fafc; }
+  #race-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #fx-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #hud-layer { position: fixed; inset: 0; pointer-events: none; }
+  #menu-layer { position: fixed; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  #menu-layer.open { pointer-events: auto; background: rgba(7, 17, 30, 0.56); backdrop-filter: blur(5px); }
+  .panel { background: linear-gradient(180deg, rgba(16, 30, 50, 0.90), rgba(10, 20, 36, 0.92)); border: 1.5px solid rgba(190, 225, 255, 0.30); border-radius: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36); }
+  .btn-main { pointer-events: auto; cursor: pointer; border: 2px solid #ffd166; background: linear-gradient(180deg, #ffb703, #e67e00); color: #091322; font-weight: 900; font-size: 16px; padding: 10px 22px; border-radius: 10px; letter-spacing: 0.4px; }
+  .btn-main:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-sub { pointer-events: auto; cursor: pointer; border: 1.5px solid rgba(255,255,255,0.3); background: rgba(15, 28, 48, 0.92); color: #f1f5f9; font-weight: 800; font-size: 14px; padding: 9px 16px; border-radius: 10px; }
+  .pick-btn { pointer-events: auto; cursor: pointer; border: 1.5px solid rgba(255,255,255,0.22); background: rgba(17, 32, 54, 0.9); color: #dbeafe; border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 800; }
+  .pick-btn.sel { border-color: #ffd166; background: linear-gradient(180deg, #ffb703, #e88400); color: #081220; }
+  #sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="race-canvas" aria-label="Apex Coast GP 3D Kart Racing"></canvas>
+<canvas id="fx-layer" aria-hidden="true"></canvas>
+<div id="hud-layer"></div>
+<div id="menu-layer"></div>
+<p id="sr-status" role="status" aria-live="polite"></p>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
